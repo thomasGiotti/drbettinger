@@ -13,16 +13,18 @@ const columns = [
     value: site.phone,
     href: `tel:${site.phoneHref}`,
   },
+  // Horaires plutôt qu'un « Prendre RDV : par téléphone » qui répétait la
+  // colonne voisine. Lien vers Contact pour le détail.
   {
-    icon: "calendar",
-    label: "Prendre RDV",
-    value: "Par téléphone",
-    href: site.bookingUrl,
+    icon: "clock",
+    label: "Horaires",
+    value: `${site.hours[0].day} · ${site.hours[0].hours}`,
+    href: "/contact/",
   },
 ];
 ---
 
-<footer class="bg-navy-deep text-white">
+<footer class="rounded-t-[2.5rem] bg-navy-deep text-white lg:rounded-t-[4rem]">
   <div class="mx-auto max-w-7xl px-6 py-16 lg:px-10">
     <div
       class="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 sm:grid-cols-3"
@@ -30,10 +32,10 @@ const columns = [
       {
         columns.map((col) => (
           <div class="flex flex-col items-center text-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-full border border-accent/40 text-accent">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/5 text-accent ring-1 ring-accent/40">
               <Icon name={col.icon} class="h-5 w-5" />
             </span>
-            <span class="text-[0.7rem] tracking-wide-label uppercase text-white/60">
+            <span class="text-[0.8rem] font-medium tracking-wide-label uppercase text-white/65">
               {col.label}
             </span>
             {col.href ? (
@@ -88,7 +90,7 @@ const columns = [
       </div>
 
       <div
-        class="lg:col-span-2 space-y-4 text-sm leading-relaxed text-white/70"
+        class="lg:col-span-2 space-y-4 text-[0.95rem] leading-relaxed text-white/75"
       >
         <p>
           {site.doctorName} est médecin <strong class="text-white/90"
@@ -114,7 +116,7 @@ const columns = [
 
   <div class="border-t border-white/10">
     <div
-      class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-xs text-white/50 sm:flex-row lg:px-10"
+      class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm text-white/65 sm:flex-row lg:px-10"
     >
       <p>© {year} {site.doctorName} - Tous droits réservés.</p>
       <div class="flex items-center gap-6">

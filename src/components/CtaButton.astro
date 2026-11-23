@@ -1,7 +1,13 @@
 ---
+// Bouton d'action. Règle de contraste :
+//   - "accent" (beige) uniquement sur fond bleu nuit ;
+//   - "navy" sur fond clair ;
+//   - "outline-navy" / "outline-white" pour l'action secondaire.
+// Texte en minuscules (plus lisible que des capitales espacées), cible de
+// clic d'au moins 48 px de haut.
 interface Props {
   href: string;
-  variant?: "accent" | "navy" | "outline-white";
+  variant?: "accent" | "navy" | "outline-white" | "outline-navy";
   class?: string;
   external?: boolean;
   /** Nom accessible, quand le texte visible seul ne suffit pas (ex. un numéro). */
@@ -13,12 +19,13 @@ const variants = {
   accent: "bg-accent text-ink hover:bg-accent-dark",
   navy: "bg-navy text-white hover:bg-navy-deep",
   "outline-white": "border border-white/70 text-white hover:bg-white/10",
+  "outline-navy": "border border-navy/40 text-navy hover:border-navy hover:bg-navy/5",
 };
 ---
 
 <a
   href={href}
-  class={`inline-flex items-center justify-center gap-2 whitespace-nowrap px-7 py-3.5 text-xs tracking-wide-label uppercase font-medium transition-colors duration-200 ${variants[variant]} ${className}`}
+  class={`inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 py-3 text-[0.95rem] font-semibold transition-colors duration-200 ${variants[variant]} ${className}`}
   target={external ? "_blank" : undefined}
   rel={external ? "noopener noreferrer" : undefined}
   aria-label={label}

@@ -1,0 +1,25 @@
+---
+// Ligne d'information pratique : pastille d'icône, libellé, contenu.
+// Utilisée par la section « Votre cabinet » (accueil), la page Contact et
+// AccessBlock, pour que toutes les infos pratiques aient le même rendu.
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: string;
+  label: string;
+  class?: string;
+}
+const { icon, label, class: className = "" } = Astro.props;
+---
+
+<div class={`flex gap-3.5 sm:gap-4 ${className}`}>
+  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-accent sm:h-11 sm:w-11" aria-hidden="true">
+    <Icon name={icon} class="h-5 w-5" />
+  </span>
+  <div class="min-w-0 pt-0.5">
+    <p class="text-[0.8rem] font-medium tracking-wide-label uppercase text-ink-soft">{label}</p>
+    <div class="mt-1 leading-relaxed text-ink">
+      <slot />
+    </div>
+  </div>
+</div>

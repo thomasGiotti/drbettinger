@@ -23,10 +23,10 @@ const overHero = currentPath === "/";
   data-hero={overHero ? "true" : "false"}
   data-scrolled="false"
 >
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5 lg:px-10">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-6 py-5 max-[380px]:px-4 sm:gap-4 lg:px-10">
     <Logo variant="light" class="shrink-0" />
 
-    <nav class="hidden items-center gap-6 xl:flex" aria-label="Navigation principale">
+    <nav class="hidden items-center gap-7 xl:flex" aria-label="Navigation principale">
       <a href="/" class:list={["nav-link", { "nav-link--active": isActive("/") }]}>Accueil</a>
       <a href="/le-medecin/" class:list={["nav-link", { "nav-link--active": isActive("/le-medecin/") }]}>Le médecin</a>
 
@@ -39,18 +39,18 @@ const overHero = currentPath === "/";
           data-submenu-toggle
         >
           Examens &amp; actes
-          <Icon name="chevron-down" class="h-3.5 w-3.5" />
+          <Icon name="chevron-down" class="h-4 w-4" />
         </button>
         <div
           id="submenu-examens"
           class="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 pt-4 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
         >
-          <ul class="rounded-sm bg-white p-2 text-left shadow-xl ring-1 ring-black/5">
+          <ul class="rounded-2xl bg-white p-2 text-left shadow-xl ring-1 ring-black/5">
             <!-- Le filet de séparation est porté par ce premier élément : un
                  <li> vide serait lu comme un élément de liste vide (puce ou
                  tiret sans texte en mode lecture et aux lecteurs d'écran). -->
             <li class="mb-1 border-b border-ink-soft/10 pb-1">
-              <a href="/pathologies/" class="block rounded-sm px-4 py-2.5 font-serif text-sm text-navy hover:bg-accent/40">
+              <a href="/pathologies/" class="block rounded-xl px-4 py-2.5 font-serif text-base text-navy hover:bg-accent/40">
                 Tous les examens &amp; actes
               </a>
             </li>
@@ -58,7 +58,7 @@ const overHero = currentPath === "/";
               <li>
                 <a
                   href={`/pathologies/${p.slug}/`}
-                  class="block px-4 py-2 text-sm text-ink hover:bg-accent/30 hover:text-navy"
+                  class="block rounded-xl px-4 py-2 text-[0.9rem] text-ink hover:bg-accent/30 hover:text-navy"
                 >
                   {p.navTitle}
                 </a>
@@ -80,7 +80,7 @@ const overHero = currentPath === "/";
         variant="accent"
         label={`${site.bookingLabel} par téléphone au ${site.phone}`}
       >
-        <Icon name="phone" class="h-3.5 w-3.5" />
+        <Icon name="phone" class="h-4 w-4" />
         {site.phone}
       </CtaButton>
     </div>
@@ -97,15 +97,16 @@ const overHero = currentPath === "/";
   </div>
 
   <div id="mobile-menu" class="hidden xl:hidden">
-    <div class="space-y-1 bg-navy-deep px-6 pb-6 pt-2">
-      <a href="/" class="block py-2.5 text-sm tracking-label uppercase text-white/90">Accueil</a>
-      <a href="/le-medecin/" class="block py-2.5 text-sm tracking-label uppercase text-white/90">Le médecin</a>
-      <a href="/pathologies/" class="block py-2.5 text-sm tracking-label uppercase text-white/90">Examens &amp; actes</a>
-      <a href="/tarifs/" class="block py-2.5 text-sm tracking-label uppercase text-white/90">Tarifs</a>
-      <a href="/actualites/" class="block py-2.5 text-sm tracking-label uppercase text-white/90">Actualités</a>
-      <a href="/contact/" class="block py-2.5 text-sm tracking-label uppercase text-white/90">Contact</a>
-      <a href={site.bookingUrl} class="mt-3 block bg-accent px-5 py-3 text-center text-xs tracking-wide-label uppercase text-ink">
-        {site.bookingLabelShort}
+    <div class="space-y-1 bg-navy-deep px-4 pb-6 pt-2">
+      <a href="/" class="block rounded-xl px-3 py-3 text-lg text-white/90 hover:bg-white/5">Accueil</a>
+      <a href="/le-medecin/" class="block rounded-xl px-3 py-3 text-lg text-white/90 hover:bg-white/5">Le médecin</a>
+      <a href="/pathologies/" class="block rounded-xl px-3 py-3 text-lg text-white/90 hover:bg-white/5">Examens &amp; actes</a>
+      <a href="/tarifs/" class="block rounded-xl px-3 py-3 text-lg text-white/90 hover:bg-white/5">Tarifs</a>
+      <a href="/actualites/" class="block rounded-xl px-3 py-3 text-lg text-white/90 hover:bg-white/5">Actualités</a>
+      <a href="/contact/" class="block rounded-xl px-3 py-3 text-lg text-white/90 hover:bg-white/5">Contact</a>
+      <a href={site.bookingUrl} class="mt-4 flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-5 py-3 text-center font-semibold text-ink">
+        <Icon name="phone" class="h-4 w-4" />
+        Appeler le {site.phone}
       </a>
     </div>
   </div>
@@ -138,19 +139,28 @@ const overHero = currentPath === "/";
     opacity: 0;
   }
 
+  /* Liens du menu : minuscules, taille confortable. Le soulignement est un
+     text-decoration (et non une bordure) pour que tous les liens, bouton du
+     sous-menu compris, partagent exactement la même ligne de base. */
   .nav-link {
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
     white-space: nowrap;
-    color: rgba(255, 255, 255, 0.9);
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.55em;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
   .nav-link:hover,
   .nav-link--active {
     color: #fff;
-    border-bottom-color: #f0d8bc;
+    text-decoration-color: #f0d8bc;
   }
 </style>
 

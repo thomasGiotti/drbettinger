@@ -1,74 +1,51 @@
 ---
 import SectionTitle from "./SectionTitle.astro";
 import CtaButton from "./CtaButton.astro";
-import Icon from "./Icon.astro";
+import InfoItem from "./InfoItem.astro";
 import MapEmbed from "./MapEmbed.astro";
 import AccessBlock from "./AccessBlock.astro";
 import { site } from "../data/site.js";
 ---
 
-<section id="votre-cabinet" class="grid grid-cols-1 lg:grid-cols-2">
-  <div
-    class="flex flex-col justify-center bg-accent px-6 py-20 sm:px-12 lg:px-16"
-  >
-    <SectionTitle title="Votre cabinet" class="mb-10" />
+<section id="votre-cabinet" class="bg-cream py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <SectionTitle eyebrow="Infos pratiques" title="Votre cabinet" class="mb-14" />
 
-    <div class="max-w-md space-y-7 text-ink">
-      <AccessBlock />
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+      <div class="rounded-[2rem] bg-accent/60 px-5 py-8 ring-1 ring-accent-dark/40 sm:p-10 lg:p-12">
+        <div class="space-y-8">
+          <AccessBlock />
 
-      <div class="flex gap-4">
-        <Icon name="clock" class="mt-1 h-5 w-5 shrink-0 text-navy" />
-        <div>
-          <p class="text-xs tracking-wide-label uppercase text-ink-soft">
-            Horaires
-          </p>
-          <dl class="mt-1 space-y-0.5">
-            {
-              site.hours.map((h) => (
-                <div class="flex gap-2 text-sm">
-                  <dt class="text-ink-soft">{h.day} :</dt>
-                  <dd>{h.hours}</dd>
-                </div>
-              ))
-            }
-          </dl>
-          <p class="mt-2 text-sm leading-relaxed text-ink-soft">
-            {site.urgentSlotsNote}
-          </p>
+          <InfoItem icon="clock" label="Horaires">
+            <dl class="space-y-0.5">
+              {
+                site.hours.map((h) => (
+                  <div class="flex flex-wrap gap-x-2">
+                    <dt class="text-ink-soft">{h.day} :</dt>
+                    <dd>{h.hours}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="mt-2 text-ink-soft">{site.urgentSlotsNote}</p>
+          </InfoItem>
+
+          <InfoItem icon="phone" label="Téléphone">
+            <a href={`tel:${site.phoneHref}`} class="text-lg font-medium hover:underline">{site.phone}</a>
+          </InfoItem>
+
+          <InfoItem icon="doppler" label="Équipement">
+            <p>{site.equipment}</p>
+          </InfoItem>
+        </div>
+
+        <div class="mt-10">
+          <CtaButton href="/contact/" variant="navy">Contacter le cabinet</CtaButton>
         </div>
       </div>
 
-      <div class="flex gap-4">
-        <Icon name="phone" class="mt-1 h-5 w-5 shrink-0 text-navy" />
-        <div>
-          <p class="text-xs tracking-wide-label uppercase text-ink-soft">
-            Téléphone
-          </p>
-          <p class="mt-1">
-            <a href={`tel:${site.phoneHref}`} class="hover:underline"
-              >{site.phone}</a
-            >
-          </p>
-        </div>
-      </div>
-
-      <div class="flex gap-4">
-        <Icon name="doppler" class="mt-1 h-5 w-5 shrink-0 text-navy" />
-        <div>
-          <p class="text-xs tracking-wide-label uppercase text-ink-soft">
-            Équipement
-          </p>
-          <p class="mt-1 leading-relaxed">{site.equipment}</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-10">
-      <CtaButton href="/contact/" variant="navy">Contactez le cabinet</CtaButton
-      >
+      <!-- Carte : localisation du cabinet, chargée uniquement au clic (voir MapEmbed.astro). -->
+      <MapEmbed class="min-h-[420px] overflow-hidden rounded-[2rem] rounded-tr-[5rem]" />
     </div>
   </div>
-
-  <!-- Carte : localisation du cabinet, chargée uniquement au clic (voir MapEmbed.astro). -->
-  <MapEmbed class="min-h-[420px] lg:min-h-full" />
 </section>

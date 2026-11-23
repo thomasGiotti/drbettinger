@@ -30,7 +30,7 @@ const description = pathology.cardDesc;
       <!-- Illustration propre à l'examen : voir components/exam-art/illustrations.js -->
       <ExamIllustration
         slug={pathology.slug}
-        class="mb-16 aspect-[21/9] w-full shadow-lg"
+        class="mb-16 aspect-[21/9] w-full"
       />
 
       <p class="text-lg leading-relaxed text-ink">{pathology.intro}</p>
@@ -38,7 +38,7 @@ const description = pathology.cardDesc;
       <div class="mt-4 divider-dot my-14"></div>
 
       <SectionTitle title={pathology.question} class="mb-8" />
-      <p class="max-w-3xl leading-relaxed text-ink-soft">
+      <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
         {pathology.whatIsIt}
       </p>
 
@@ -46,7 +46,7 @@ const description = pathology.cardDesc;
 
       <div class="mt-14">
         <SectionTitle title="Déroulement de la consultation" class="mb-8" />
-        <p class="max-w-3xl leading-relaxed text-ink-soft">
+        <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
           {pathology.course}
         </p>
       </div>
@@ -57,7 +57,7 @@ const description = pathology.cardDesc;
             <div class="mt-14 divider-dot" />
             <div class="mt-14">
               <SectionTitle title="Conseils avant / après" class="mb-8" />
-              <p class="max-w-3xl leading-relaxed text-ink-soft">
+              <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
                 {pathology.tips}
               </p>
             </div>
@@ -71,7 +71,7 @@ const description = pathology.cardDesc;
             <div class="mt-14 divider-dot" />
             <div class="mt-14">
               <SectionTitle title="Suites possibles" class="mb-8" />
-              <p class="max-w-3xl leading-relaxed text-ink-soft">
+              <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
                 {pathology.sideEffects}
               </p>
             </div>
@@ -87,10 +87,10 @@ const description = pathology.cardDesc;
           individualisé adapté à votre situation, prenez rendez-vous au cabinet.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
-          <CtaButton href={site.bookingUrl} variant="accent"
+          <CtaButton href={site.bookingUrl} variant="navy"
             >Prendre rendez-vous</CtaButton
           >
-          <CtaButton href="/tarifs/" variant="navy"
+          <CtaButton href="/tarifs/" variant="outline-navy"
             >Découvrir les tarifs</CtaButton
           >
         </div>

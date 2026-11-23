@@ -4,8 +4,10 @@
 interface Props {
   class?: string;
   tone?: "light" | "accent";
+  /** Point d'accent central (à masquer quand du texte passe dessus). */
+  dot?: boolean;
 }
-const { class: className = "", tone = "light" } = Astro.props;
+const { class: className = "", tone = "light", dot: showDot = true } = Astro.props;
 const stroke = tone === "accent" ? "#F0D8BC" : "#FFFFFF";
 const dot = "#F0D8BC";
 ---
@@ -21,5 +23,5 @@ const dot = "#F0D8BC";
   <circle cx="200" cy="200" r="90" stroke={stroke} stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 7" />
   <circle cx="200" cy="200" r="145" stroke={stroke} stroke-opacity="0.3" stroke-width="1" stroke-dasharray="2 8" />
   <circle cx="200" cy="200" r="195" stroke={stroke} stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 9" />
-  <circle cx="200" cy="200" r="4" fill={dot} />
+  {showDot && <circle cx="200" cy="200" r="4" fill={dot} />}
 </svg>

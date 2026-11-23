@@ -28,19 +28,19 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", {
           articles.map((a) => (
             <a
               href={`/actualites/${a.slug}/`}
-              class="group flex flex-col gap-4 border border-ink-soft/10 bg-white p-8 transition-all hover:border-accent-dark hover:shadow-lg"
+              class="group flex flex-col gap-4 rounded-[2rem] bg-white p-8 ring-1 ring-ink-soft/10 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-accent-dark motion-reduce:hover:translate-y-0"
             >
-              <span class="text-xs tracking-wide-label uppercase text-ink-soft">
+              <span class="text-[0.8rem] font-medium tracking-wide-label uppercase text-ink-soft">
                 {dateFormatter.format(new Date(a.date))}
               </span>
               <span class="font-serif text-xl leading-snug text-ink">
                 {a.title}
               </span>
-              <span class="text-sm leading-relaxed text-ink-soft line-clamp-2">
+              <span class="leading-relaxed text-ink-soft line-clamp-2">
                 {a.excerpt}
               </span>
-              <span class="mt-auto text-xs tracking-wide-label uppercase text-navy group-hover:underline">
-                Lire l'article →
+              <span class="mt-auto font-medium text-navy underline decoration-navy/30 underline-offset-[6px] group-hover:decoration-navy">
+                Lire l'article <span aria-hidden="true">→</span>
               </span>
             </a>
           ))

@@ -24,7 +24,8 @@ const uid = `ea-${slug}`;
 {
   art && (
     <div class={`exam-art relative ${className}`}>
-      <div class="relative h-full w-full overflow-hidden bg-navy">
+      <div class="absolute inset-0 -translate-x-2 translate-y-2 rounded-[1.5rem] rounded-tr-[3.5rem] bg-accent sm:-translate-x-5 sm:translate-y-5 sm:rounded-[2rem] sm:rounded-tr-[5rem]" aria-hidden="true"></div>
+      <div class="relative h-full w-full overflow-hidden rounded-[1.5rem] rounded-tr-[3.5rem] bg-navy shadow-lg sm:rounded-[2rem] sm:rounded-tr-[5rem]">
         <svg
           class="absolute inset-0 h-full w-full"
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -70,12 +71,12 @@ const uid = `ea-${slug}`;
           {art.trace && <Trace {...art.trace} />}
         </svg>
       </div>
-      {/* Pastille crème, comme « Écho-doppler au cabinet » dans le hero. */}
+      {/* Cartel crème, comme « Écho-doppler au cabinet » dans le hero. */}
       <div
-        class="absolute -bottom-6 left-3 hidden bg-accent px-6 py-4 shadow-lg sm:block lg:-left-6"
+        class="absolute -bottom-7 left-6 hidden rounded-2xl bg-cream px-6 py-4 shadow-lg ring-1 ring-accent-dark/50 sm:block lg:-left-6"
         aria-hidden="true"
       >
-        <p class="font-serif text-sm text-ink">{art.label}</p>
+        <p class="font-serif text-base text-ink">{art.label}</p>
       </div>
     </div>
   )

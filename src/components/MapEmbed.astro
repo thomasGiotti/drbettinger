@@ -3,13 +3,16 @@
 // Tant que le bouton « Afficher la carte » n'a pas été cliqué, aucune requête
 // n'est envoyée à Google (pas de cookie tiers, pas de transfert d'IP).
 // Sans JavaScript, le bouton reste masqué et le lien « Ouvrir dans Google
-// Maps » suffit. Le bloc de remplacement est dans le flux (pas d'overflow
-// hidden) : sur petit écran, le conteneur s'agrandit si le texte dépasse le
-// ratio prévu.
+// Maps » suffit. Le bloc de remplacement est dans le flux : sur petit écran,
+// le conteneur s'agrandit si le texte dépasse le ratio prévu.
+// En attendant, le bloc est illustré (ondes pointillées autour d'un repère),
+// dans le même esprit graphique que les autres dessins du site.
+import Icon from "./Icon.astro";
+import PulsePattern from "./PulsePattern.astro";
 import { site, mapsUrl } from "../data/site.js";
 
 interface Props {
-  /** Classes du conteneur (taille, bordure…), identiques à l'ancienne iframe. */
+  /** Classes du conteneur (taille, arrondis, bordure…). */
   class?: string;
 }
 const { class: className = "" } = Astro.props;
@@ -20,27 +23,35 @@ const iframeTitle = `Localisation du cabinet - ${site.fullAddress}`;
 ---
 
 <div
-  class={`relative flex w-full flex-col bg-navy-deep ${className}`}
+  class={`relative flex w-full flex-col overflow-hidden bg-navy ${className}`}
   data-map-embed
   data-src={embedUrl}
   data-title={iframeTitle}
 >
   <div
-    class="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center sm:gap-6 sm:px-8"
+    class="relative flex flex-1 flex-col items-center justify-center gap-5 px-6 py-12 text-center sm:px-10"
     data-map-placeholder
   >
-    <p class="font-serif text-lg text-white">{site.fullAddress}</p>
-    <p class="max-w-sm text-sm leading-relaxed text-white/75">
+    <PulsePattern
+      tone="accent"
+      dot={false}
+      class="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 opacity-35"
+    />
+    <span class="relative flex h-14 w-14 items-center justify-center rounded-full bg-accent text-navy shadow-lg">
+      <Icon name="pin" class="h-6 w-6" />
+    </span>
+    <p class="relative font-serif text-xl text-white">{site.fullAddress}</p>
+    <p class="relative max-w-sm text-[0.9rem] leading-relaxed text-white/75">
       La carte Google Maps n'est chargée qu'à votre demande. Google peut alors
       recevoir des données de connexion et déposer des cookies (voir la{" "}
       <a href="/politique-confidentialite/" class="underline hover:text-white"
         >politique de confidentialité</a
       >).
     </p>
-    <div class="flex flex-wrap items-center justify-center gap-4">
+    <div class="relative flex flex-wrap items-center justify-center gap-4">
       <button
         type="button"
-        class="bg-accent px-7 py-3.5 text-xs font-medium tracking-wide-label uppercase text-ink transition-colors duration-200 hover:bg-accent-dark"
+        class="inline-flex min-h-12 items-center rounded-full bg-accent px-7 py-3 text-[0.95rem] font-semibold text-ink transition-colors duration-200 hover:bg-accent-dark"
         data-map-load
         hidden
       >
@@ -50,9 +61,9 @@ const iframeTitle = `Localisation du cabinet - ${site.fullAddress}`;
         href={mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-xs tracking-wide-label uppercase text-white/80 underline underline-offset-4 hover:text-white"
+        class="inline-flex min-h-12 items-center rounded-full px-3 font-medium text-white/85 underline decoration-white/30 underline-offset-[6px] hover:text-white hover:decoration-white"
       >
-        Ouvrir dans Google Maps
+        Ouvrir dans Google Maps<span class="sr-only"> (nouvel onglet)</span>
       </a>
     </div>
   </div>

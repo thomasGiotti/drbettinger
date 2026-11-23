@@ -9,40 +9,49 @@ import { site } from "../data/site.js";
 const featured = pathologies.slice(0, 9);
 ---
 
-<section class="bg-cream py-24">
+<section class="rounded-t-[2.5rem] bg-sand py-24 lg:rounded-t-[4rem] lg:py-28">
   <div class="mx-auto max-w-7xl px-6 lg:px-10">
     <SectionTitle eyebrow="Au cabinet" title="Examens & actes" class="mb-14" />
 
     <div class="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.3fr]">
+      <!-- L'illustration accompagne la liste pendant le défilement (sticky),
+           présentée comme une œuvre : bloc beige décalé et coins asymétriques. -->
       <div class="relative hidden lg:block">
-        <!-- Remplacer par : photographie réelle du plateau technique / cabinet -->
-        <VascularArt variant="network" class="sticky top-28 aspect-[3/4] w-full shadow-xl" />
+        <div class="sticky top-32">
+          <div class="relative">
+            <div class="absolute inset-0 -translate-x-5 translate-y-5 rounded-[2rem] rounded-br-[5rem] bg-accent"></div>
+            <!-- Remplacer par : photographie réelle du plateau technique / cabinet -->
+            <div class="relative overflow-hidden rounded-[2rem] rounded-br-[5rem] shadow-xl">
+              <VascularArt variant="network" class="aspect-[3/4] w-full" />
+            </div>
+          </div>
+        </div>
       </div>
 
       <div>
-        <ul class="divide-y divide-ink-soft/10 border-y border-ink-soft/10">
+        <ul class="space-y-3">
           {featured.map((p) => (
             <li>
-              <a href={`/pathologies/${p.slug}/`} class="group flex items-start gap-5 py-6 transition-colors hover:bg-accent/10">
-                <span class="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-navy/15 text-navy">
-                  <Icon name={p.icon} class="h-5 w-5" />
+              <a href={`/pathologies/${p.slug}/`} class="group flex items-start gap-4 rounded-3xl bg-cream/70 p-5 ring-1 ring-ink-soft/10 transition-all hover:bg-white hover:shadow-md hover:ring-accent-dark sm:p-6">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-accent sm:h-12 sm:w-12">
+                  <Icon name={p.icon} class="h-6 w-6" />
                 </span>
                 <span class="min-w-0 flex-1">
                   <span class="block font-serif text-lg font-semibold text-ink group-hover:text-navy">
                     {p.cardTitle}
                   </span>
-                  <span class="mt-1 block text-sm leading-relaxed text-ink-soft line-clamp-2">
+                  <span class="mt-1.5 block leading-relaxed text-ink-soft">
                     {p.cardDesc}
                   </span>
                 </span>
-                <span class="mt-2 text-ink-soft/50 transition-transform group-hover:translate-x-1 group-hover:text-navy">→</span>
+                <span class="mt-2.5 hidden text-lg text-navy/50 sm:inline transition-transform group-hover:translate-x-1 group-hover:text-navy" aria-hidden="true">→</span>
               </a>
             </li>
           ))}
         </ul>
 
         <div class="mt-8 flex flex-wrap items-center justify-between gap-6">
-          <a href="/pathologies/" class="text-xs tracking-wide-label uppercase text-navy hover:text-navy-deep underline underline-offset-4">
+          <a href="/pathologies/" class="font-medium text-navy underline decoration-navy/30 underline-offset-[6px] hover:decoration-navy">
             Voir tous les examens &amp; actes
           </a>
           <CtaButton href={site.bookingUrl} variant="navy">Prendre rendez-vous</CtaButton>

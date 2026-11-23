@@ -7,6 +7,7 @@ import Icon from "../components/Icon.astro";
 import EmergencyNotice from "../components/EmergencyNotice.astro";
 import MapEmbed from "../components/MapEmbed.astro";
 import AccessBlock from "../components/AccessBlock.astro";
+import InfoItem from "../components/InfoItem.astro";
 import { site } from "../data/site.js";
 
 const title = "Contact et horaires";
@@ -22,66 +23,43 @@ const description = `Coordonnées et horaires du cabinet de ${site.doctorName}, 
     >
       <div>
         <SectionTitle title="Prendre rendez-vous" class="mb-8" />
-        <p class="leading-relaxed text-ink-soft">
+        <p class="text-lg leading-relaxed text-ink-soft">
           La prise de rendez-vous se fait uniquement par téléphone auprès du
           secrétariat, aux horaires d'ouverture du cabinet. Merci de ne
           transmettre aucune information de santé par téléphone au secrétariat.
         </p>
 
         <div class="mt-8 flex flex-wrap gap-4">
-          <CtaButton href={`tel:${site.phoneHref}`} variant="accent"
-            >{site.bookingLabelShort}</CtaButton
+          <CtaButton href={`tel:${site.phoneHref}`} variant="navy" label={`Appeler le cabinet au ${site.phone}`}
+            ><Icon name="phone" class="h-4 w-4" /> Appeler le {site.phone}</CtaButton
           >
         </div>
 
         <!-- Voir EmergencyNotice.astro : message à conserver impérativement. -->
         <EmergencyNotice class="mt-8" />
 
-        <div class="mt-14 space-y-6">
-          <div class="flex gap-4">
-            <Icon name="phone" class="mt-1 h-5 w-5 shrink-0 text-navy" />
-            <div>
-              <p class="text-xs tracking-wide-label uppercase text-ink-soft">
-                Téléphone
-              </p>
-              <p class="mt-1">
-                <a
-                  href={`tel:${site.phoneHref}`}
-                  class="leading-relaxed text-ink hover:underline"
-                  >{site.phone}</a
-                >
-              </p>
-            </div>
-          </div>
+        <div class="mt-14 space-y-8">
           <AccessBlock />
-          <div class="flex gap-4">
-            <Icon name="clock" class="mt-1 h-5 w-5 shrink-0 text-navy" />
-            <div>
-              <p class="text-xs tracking-wide-label uppercase text-ink-soft">
-                Horaires
-              </p>
-              <dl class="mt-1 space-y-0.5">
-                {
-                  site.hours.map((h) => (
-                    <div class="flex gap-2 text-sm text-ink">
-                      <dt class="text-ink-soft">{h.day} :</dt>
-                      <dd>{h.hours}</dd>
-                    </div>
-                  ))
-                }
-              </dl>
-              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
-                {site.urgentSlotsNote}
-              </p>
-            </div>
-          </div>
+          <InfoItem icon="clock" label="Horaires">
+            <dl class="space-y-0.5">
+              {
+                site.hours.map((h) => (
+                  <div class="flex flex-wrap gap-x-2">
+                    <dt class="text-ink-soft">{h.day} :</dt>
+                    <dd>{h.hours}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <p class="mt-2 text-ink-soft">{site.urgentSlotsNote}</p>
+          </InfoItem>
         </div>
       </div>
 
       <div>
         <SectionTitle title="Localisation" class="mb-8" />
         <!-- Carte : localisation du cabinet, chargée uniquement au clic (voir MapEmbed.astro). -->
-        <MapEmbed class="aspect-[4/3] border border-ink-soft/15" />
+        <MapEmbed class="aspect-[4/3] rounded-[2rem] rounded-tr-[5rem]" />
       </div>
     </div>
   </section>

@@ -5,11 +5,14 @@
   --color-navy-deep: #0b2740;
   --color-accent: #f0d8bc;
   --color-accent-dark: #e3c39e;
-  /* Fond des sections claires - jamais de blanc pur, trop dur à côté du navy et du beige. */
-  --color-cream: #ede3d1;
+  /* Fond principal : blanc cassé chaud, de la même famille que le beige.
+     Plus lumineux que l'ancien crème (lisibilité, aspect plus net). */
+  --color-cream: #faf6ef;
+  /* Ancien crème, réservé aux sections alternées (ex. Examens sur l'accueil). */
+  --color-sand: #efe6d6;
   --color-ink: #1b2a35;
-  /* Gris des textes secondaires : #4a5a64 = 5,2:1 sur --accent et 5,6:1 sur
-     --cream (WCAG AA 4,5:1). Ne pas l'éclaircir. */
+  /* Gris des textes secondaires : #4a5a64 = 5,2:1 sur --accent, 5,6:1 sur
+     --sand et 6,6:1 sur --cream (WCAG AA 4,5:1). Ne pas l'éclaircir. */
   --color-ink-soft: #4a5a64;
 
   --font-serif: "Playfair Display", "Iowan Old Style", Georgia, serif;
@@ -20,6 +23,18 @@ html {
   /* Clip horizontal overflow ici (et non sur <body>) : un overflow sur <body>
      en fait un conteneur de défilement et casse `position: sticky` du header. */
   overflow-x: hidden;
+  /* Base 17 px au lieu de 16 : patientèle souvent âgée. Toute l'échelle
+     (texte, espacements en rem) suit proportionnellement. */
+  font-size: 106.25%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus clavier bien visible partout : la couleur du texte de l'élément
+   (blanc sur fond bleu nuit, bleu nuit ou encre sur fond clair). */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 0.375rem;
 }
 
 /* Défilement doux vers les ancres, sauf si le visiteur a demandé à réduire
@@ -60,6 +75,12 @@ body {
    que la fenêtre (ex. page 404, pages courtes). */
 body > main {
   flex: 1 0 auto;
+}
+
+/* Playfair Display utilise par défaut des chiffres elzéviriens : « 9h00 »
+   s'y lit « 9hoo ». Chiffres alignés partout, plus lisibles. */
+.font-serif {
+  font-variant-numeric: lining-nums;
 }
 
 .tracking-label {
