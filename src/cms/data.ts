@@ -11,6 +11,9 @@ import { defineData, fields, type DataRegistry } from "@giotti/cms/data";
  */
 
 const phone = { regex: /^\+?[0-9][0-9 .]{5,20}$/, message: "Numéro de téléphone invalide (ex. 03 25 88 44 58)" };
+/** Rappel affiché sous les textes rédigés librement (Code de déontologie médicale, art. R4127-19-1). */
+const deontologie = "Information factuelle : pas de promesse de résultat, de comparaison ni de mise en avant du cabinet.";
+
 const isoDate = { regex: /^\d{4}-\d{2}-\d{2}$/, message: "Date au format AAAA-MM-JJ (ex. 2026-09-08)" };
 
 export const cabinet = defineData({
@@ -87,7 +90,7 @@ const examen = z.strictObject({
   navTitle: fields.text({ label: "Titre court (menu)", max: 60 }),
   seoTitle: fields.text({ label: "Titre pour Google (facultatif)", max: 40, optional: true, hint: "Vide : le titre est utilisé." }),
   cardDesc: fields.text({ label: "Résumé (cartes et Google)", max: 220 }),
-  intro: fields.text({ label: "Introduction", max: 600 }),
+  intro: fields.text({ label: "Introduction", max: 600, hint: deontologie }),
   question: fields.text({ label: "Question (intertitre)", max: 120 }),
   whatIsIt: fields.text({ label: "Qu'est-ce que c'est ?", max: 1500 }),
   course: fields.text({ label: "Déroulement de la consultation", max: 1500 }),
@@ -109,7 +112,7 @@ const article = z.strictObject({
   title: fields.text({ label: "Titre", max: 120 }),
   date: fields.text({ label: "Date de publication", max: 10, pattern: isoDate }),
   author: fields.text({ label: "Auteur (facultatif)", max: 80, optional: true }),
-  excerpt: fields.text({ label: "Extrait (liste des articles)", max: 600 }),
+  excerpt: fields.text({ label: "Extrait (liste des articles)", max: 600, hint: deontologie }),
   seoTitle: fields.text({ label: "Titre pour Google (facultatif)", max: 40, optional: true, hint: "Vide : le titre est utilisé." }),
   seoDescription: fields.text({ label: "Description pour Google (facultatif)", max: 160, optional: true, hint: "Vide : l'extrait est utilisé." }),
   content: fields.list(
@@ -120,7 +123,7 @@ const article = z.strictObject({
         fallback: "p",
         labels: { p: "Paragraphe", h2: "Intertitre", li: "Élément de liste à puces", note: "Encadré (avertissement)" },
       }),
-      text: fields.text({ label: "Texte", max: 2000 }),
+      text: fields.text({ label: "Texte", max: 2000, hint: deontologie }),
     }),
     { label: "Contenu", max: 80, editable: true },
   ),
@@ -155,7 +158,7 @@ export const pied = defineData({
   description: "Textes de présentation en bas de toutes les pages.",
   file: "src/content/data/pied.json",
   schema: z.strictObject({
-    about: fields.text({ label: "Présentation du cabinet", max: 400 }),
+    about: fields.text({ label: "Présentation du cabinet", max: 400, hint: deontologie }),
     disclaimer: fields.text({ label: "Vocation du site", max: 300 }),
   }),
 });
