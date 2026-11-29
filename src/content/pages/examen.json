@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Fiche d'examen",
+    "description": "Titre et description de chaque fiche : repris de l'examen (Examens et actes)."
+  },
+  "blocks": [
+    {
+      "id": "examen0000examh",
+      "type": "exam-hero",
+      "data": {
+        "eyebrow": "Examen / acte",
+        "cta": "Prendre rendez-vous"
+      }
+    },
+    {
+      "id": "examen0001examb",
+      "type": "exam-body",
+      "data": {
+        "courseTitle": "Déroulement de la consultation",
+        "tipsTitle": "Conseils avant / après",
+        "sideEffectsTitle": "Suites possibles",
+        "disclaimer": "Ce contenu est fourni à titre d'information générale. Pour un avis individualisé adapté à votre situation, prenez rendez-vous au cabinet.",
+        "cta": "Prendre rendez-vous",
+        "tarifs": "Découvrir les tarifs"
+      }
+    }
+  ]
+}

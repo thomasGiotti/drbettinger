@@ -147,3 +147,91 @@ body > main {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Illustrations des pages d'examen (src/cms/ui/exam-art) : sur petit écran, le
+   bandeau est réduit au tiers, on épaissit les traits pour garder le même
+   poids visuel que sur ordinateur. */
+@media (max-width: 639px) {
+  .exam-art .ea-main {
+    stroke-width: 5.5;
+  }
+  .exam-art .ea-branch,
+  .exam-art .ea-trace,
+  .exam-art .ea-body {
+    stroke-width: 3.5;
+  }
+  .exam-art .ea-fine,
+  .exam-art .ea-ring {
+    stroke-width: 2.4;
+  }
+  .exam-art .ea-cable {
+    stroke-width: 5;
+  }
+  .exam-art .ea-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(2);
+  }
+}
+
+/* En-tête du site (src/cms/frame/SiteHeader.tsx, comportement : src/scripts/header.ts). */
+/* Le header est sticky et ne consomme pas de hauteur dans le flux : la marge
+   négative laisse le contenu (hero) remonter dessous, comme avec l'ancien
+   positionnement absolu. */
+.site-header {
+  margin-bottom: -5rem;
+  background-color: var(--color-navy);
+}
+
+/* Page d'accueil : transparent au départ, --navy plein une fois scrollé. */
+.site-header[data-hero="true"] {
+  background-color: transparent;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.site-header[data-hero="true"][data-scrolled="true"] {
+  background-color: var(--color-navy);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* Échap force la fermeture du sous-menu, même si le focus ou la souris y
+   reste (le CSS l'ouvre sinon au survol / focus). Styles non « layered » :
+   ils l'emportent sur les utilitaires Tailwind group-hover/focus-within. */
+[data-submenu-group][data-closed] #submenu-examens {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Liens du menu : minuscules, taille confortable. Le soulignement est un
+   text-decoration (et non une bordure) pour que tous les liens, bouton du
+   sous-menu compris, partagent exactement la même ligne de base. */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.55em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.nav-link:hover,
+.nav-link--active {
+  color: #fff;
+  text-decoration-color: #f0d8bc;
+}
+
+/* Barre d'appel mobile (src/cms/frame/SiteFooter.tsx). */
+.call-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Liens dans les textes riches modifiables depuis le CMS (gras, italique, lien). */
+.rich a {
+  color: var(--color-navy);
+  text-decoration: underline;
+}

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Examens et actes",
+    "description": "Écho-doppler artériel et veineux, transcrânien, aortique ou pénien, capillaroscopie, pressothérapie : les examens vasculaires réalisés au cabinet."
+  },
+  "blocks": [
+    {
+      "id": "examens0000pageh",
+      "type": "page-hero",
+      "data": {
+        "eyebrow": "Comprendre & se soigner",
+        "title": "Examens & actes",
+        "subtitle": "Un vocabulaire simple pour comprendre les examens réalisés au cabinet et les situations dans lesquelles ils sont proposés. Ces pages ont une vocation d'information générale : seule une consultation permet un avis individualisé."
+      }
+    },
+    {
+      "id": "examens0001exams",
+      "type": "exams-grid",
+      "data": {
+        "more": "En savoir plus"
+      }
+    }
+  ]
+}

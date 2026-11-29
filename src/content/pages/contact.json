@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "Contact et horaires",
+    "description": "Coordonnées et horaires du cabinet de Dr Stéphane Bettinger, angiologue à Langres. Rendez-vous uniquement par téléphone."
+  },
+  "blocks": [
+    {
+      "id": "contact0000pageh",
+      "type": "page-hero",
+      "data": {
+        "eyebrow": "Nous contacter",
+        "title": "Contact",
+        "subtitle": ""
+      }
+    },
+    {
+      "id": "contact0001contac",
+      "type": "contact",
+      "data": {
+        "title": "Prendre rendez-vous",
+        "text": "La prise de rendez-vous se fait uniquement par téléphone auprès du secrétariat, aux horaires d'ouverture du cabinet. Merci de ne transmettre aucune information de santé par téléphone au secrétariat.",
+        "call": "Appeler le",
+        "mapTitle": "Localisation",
+        "accessLabel": "Venir au cabinet",
+        "mapsLabel": "Ouvrir dans Google Maps",
+        "hoursLabel": "Horaires"
+      }
+    }
+  ]
+}

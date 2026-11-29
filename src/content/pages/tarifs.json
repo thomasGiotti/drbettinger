@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Tarifs et remboursements",
+    "description": "Secteur conventionné, prise en charge par l'Assurance Maladie et les mutuelles : informations sur les tarifs des consultations et actes du cabinet."
+  },
+  "blocks": [
+    {
+      "id": "tarifs0000pageh",
+      "type": "page-hero",
+      "data": {
+        "eyebrow": "Informations pratiques",
+        "title": "Tarifs & remboursements",
+        "subtitle": ""
+      }
+    },
+    {
+      "id": "tarifs0001tarifs",
+      "type": "tarifs",
+      "data": {
+        "eyebrow": "Secteur conventionné",
+        "title": "Prise en charge Sécurité sociale",
+        "paragraphs": [
+          {
+            "text": [
+              {
+                "text": "Le cabinet est conventionné en secteur 1 auprès de l'Assurance Maladie. Les consultations et actes réalisés sont remboursés selon les taux en vigueur, sur présentation de votre carte Vitale."
+              }
+            ]
+          },
+          {
+            "text": [
+              {
+                "text": "Une partie du reste à charge peut être prise en charge par votre mutuelle complémentaire, selon votre contrat. N'hésitez pas à vous renseigner directement auprès de votre organisme."
+              }
+            ]
+          }
+        ],
+        "tableLabel": "Tarifs indicatifs",
+        "footnote": "Les tarifs définitifs vous sont communiqués avant chaque acte et peuvent varier selon la complexité de la prise en charge.",
+        "cta": "Prendre rendez-vous"
+      }
+    }
+  ]
+}

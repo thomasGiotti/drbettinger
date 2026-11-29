@@ -1,0 +1,8 @@
+/* Chargé uniquement dans l'éditeur du CMS. */
+
+/* Les titres sont surlignés au défilement par un script du site, absent de l'éditeur : la bande
+   y est donc affichée d'emblée. */
+.highlight {
+  background-size: 100% var(--highlight-height) !important;
+  transition: none !important;
+}

@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "title": "Confidentialité",
+    "description": "Données personnelles et cookies : aucun cookie déposé par défaut, carte Google Maps chargée sur demande, hébergement et exercice de vos droits RGPD."
+  },
+  "blocks": [
+    {
+      "id": "confiden0000pageh",
+      "type": "page-hero",
+      "data": {
+        "eyebrow": "",
+        "title": "Politique de confidentialité",
+        "subtitle": ""
+      }
+    },
+    {
+      "id": "confiden0001legal",
+      "type": "legal",
+      "data": {
+        "sections": [
+          {
+            "title": "Responsable de traitement",
+            "lines": [
+              {
+                "text": [
+                  {
+                    "text": "{nom}, {adresse}, est responsable du traitement des données collectées via ce site."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Données collectées et finalités",
+            "lines": [
+              {
+                "text": [
+                  {
+                    "text": "Ce site ne propose aucun formulaire et ne collecte aucune donnée personnelle que vous saisiriez. Aucune donnée de santé n'est collectée ni conservée : toute prise de rendez-vous et tout échange relatif à votre état de santé se font par un contact téléphonique direct avec le cabinet. Aucun outil de mesure d'audience n'est installé sur ce site. Seules des données techniques de connexion peuvent être traitées par l'hébergeur (voir la section « Hébergement et sécurité ») et, si vous choisissez d'afficher la carte, par Google (voir la section « Carte Google Maps »)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Base légale et durée de conservation",
+            "lines": [
+              {
+                "text": [
+                  {
+                    "text": "Le cabinet ne conserve lui-même aucune donnée issue de la consultation de ce site. Les données techniques de connexion éventuellement traitées par l'hébergeur le sont pour assurer le bon fonctionnement et la sécurité du site, et conservées selon sa propre politique de confidentialité."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Vos droits",
+            "lines": [
+              {
+                "text": [
+                  {
+                    "text": "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition concernant vos données personnelles. Vous pouvez exercer ces droits en contactant le cabinet par téléphone au {telephone} ou par courrier à l'adresse {adresse}. Vous disposez également du droit d'introduire une réclamation auprès de la CNIL (www.cnil.fr)."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Cookies",
+            "lines": [
+              {
+                "text": [
+                  {
+                    "text": "Ce site ne dépose aucun cookie par défaut et n'utilise aucun outil de mesure d'audience. Des cookies tiers ne peuvent être déposés que si vous choisissez d'afficher la carte Google Maps (voir ci-dessous). Vous pouvez à tout moment supprimer les cookies via les paramètres de votre navigateur."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Carte Google Maps",
+            "lines": [
+              {
+                "text": [
+                  {
+                    "text": "La carte de localisation du cabinet n'est chargée qu'après une action de votre part (bouton « Afficher la carte »). Une fois la carte affichée, Google peut recevoir des données de connexion (notamment votre adresse IP) et déposer des cookies, selon sa propre "
+                  },
+                  {
+                    "text": "politique de confidentialité",
+                    "href": "https://policies.google.com/privacy"
+                  },
+                  {
+                    "text": ". Si vous ne souhaitez pas afficher la carte, le lien « Ouvrir dans Google Maps » vous permet de consulter l'itinéraire directement sur le site de Google."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Hébergement et sécurité",
+            "lines": [
+              {
+                "text": [
+                  {
+                    "text": "Ce site est hébergé par Vercel Inc. (États-Unis), qui peut traiter des données techniques de connexion (adresse IP, journaux de connexion) selon sa propre "
+                  },
+                  {
+                    "text": "politique de confidentialité",
+                    "href": "https://vercel.com/legal/privacy-policy"
+                  },
+                  {
+                    "text": ". Les coordonnées complètes de l'hébergeur figurent dans les "
+                  },
+                  {
+                    "text": "mentions légales",
+                    "href": "/mentions-legales/"
+                  },
+                  {
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

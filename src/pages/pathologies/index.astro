@@ -1,35 +1,6 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
-import PathologyCard from "../../components/PathologyCard.astro";
-import { pathologies } from "../../data/pathologies.js";
-
-const title = "Examens et actes";
-const description =
-  "Écho-doppler artériel et veineux, transcrânien, aortique ou pénien, capillaroscopie, pressothérapie : les examens vasculaires réalisés au cabinet.";
+import CmsPage from "../../views/CmsPage.astro";
+// Contenu modifiable depuis /admin : la page « examens » (src/content/pages/examens.json).
 ---
 
-<BaseLayout title={title} description={description}>
-  <PageHero
-    eyebrow="Comprendre & se soigner"
-    title="Examens & actes"
-    subtitle="Un vocabulaire simple pour comprendre les examens réalisés au cabinet et les situations dans lesquelles ils sont proposés. Ces pages ont une vocation d'information générale : seule une consultation permet un avis individualisé."
-  />
-
-  <section class="bg-cream py-24">
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
-      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          pathologies.map((p) => (
-            <PathologyCard
-              slug={p.slug}
-              icon={p.icon}
-              title={p.cardTitle}
-              desc={p.cardDesc}
-            />
-          ))
-        }
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<CmsPage page="examens" />

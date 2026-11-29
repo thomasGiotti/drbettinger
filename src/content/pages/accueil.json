@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Dr Stéphane Bettinger, angiologue à Langres",
+    "description": "Dr Stéphane Bettinger, angiologue à Langres. Écho-doppler, diagnostic et suivi des pathologies veineuses et artérielles. Secteur 1."
+  },
+  "blocks": [
+    {
+      "id": "accueil0000homeh",
+      "type": "home-hero",
+      "data": {
+        "eyebrow": "Médecin spécialiste en médecine vasculaire",
+        "eyebrowShort": "Médecine vasculaire",
+        "lede": "Le diagnostic et le traitement de vos pathologies veineuses, artérielles et lymphatiques, dans un cabinet à Langres.",
+        "cta": "Prendre rendez-vous",
+        "discover": "Découvrir le cabinet",
+        "phoneLead": "Rendez-vous par téléphone au",
+        "artLabel": "Écho-doppler au cabinet"
+      }
+    },
+    {
+      "id": "accueil0001reassu",
+      "type": "reassurance",
+      "data": {
+        "items": [
+          {
+            "icon": "shield",
+            "label": "Secteur 1, sans dépassement d'honoraires"
+          },
+          {
+            "icon": "doppler",
+            "label": "Écho-doppler réalisé au cabinet"
+          },
+          {
+            "icon": "calendar",
+            "label": "Consultations sur rendez-vous"
+          },
+          {
+            "icon": "artery",
+            "label": "Médecine vasculaire (angiologie)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "accueil0002homed",
+      "type": "home-doctor",
+      "data": {
+        "eyebrow": "Votre praticien",
+        "title": "Votre médecin",
+        "lead": [
+          {
+            "text": "Dr Stéphane Bettinger est médecin "
+          },
+          {
+            "text": "angiologue",
+            "bold": true
+          },
+          {
+            "text": ", spécialiste du diagnostic et du traitement des pathologies veineuses, artérielles et lymphatiques. Installé à Langres, Dr Stéphane Bettinger propose une prise en charge attentive, fondée sur un examen clinique approfondi et, lorsque nécessaire, un écho-doppler réalisé directement au cabinet."
+          }
+        ],
+        "body": [
+          {
+            "text": "Chaque consultation est l'occasion d'expliquer clairement le diagnostic posé et les options de traitement envisageables, avec pour objectif constant de rassurer et d'accompagner durablement les patients dans la gestion de leur santé vasculaire."
+          }
+        ],
+        "diplomasLabel": "Formation & diplômes"
+      }
+    },
+    {
+      "id": "accueil0003homee",
+      "type": "home-exams",
+      "data": {
+        "eyebrow": "Au cabinet",
+        "title": "Examens & actes",
+        "all": "Voir tous les examens & actes",
+        "cta": "Prendre rendez-vous"
+      }
+    },
+    {
+      "id": "accueil0004homec",
+      "type": "home-cabinet",
+      "data": {
+        "eyebrow": "Infos pratiques",
+        "title": "Votre cabinet",
+        "accessLabel": "Venir au cabinet",
+        "mapsLabel": "Ouvrir dans Google Maps",
+        "hoursLabel": "Horaires",
+        "phoneLabel": "Téléphone",
+        "equipmentLabel": "Équipement",
+        "cta": "Contacter le cabinet"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Actualités santé",
+    "description": "Articles de vulgarisation du Dr Stéphane Bettinger, angiologue à Langres, sur les pathologies vasculaires et la santé de vos veines et artères."
+  },
+  "blocks": [
+    {
+      "id": "actualit0000pageh",
+      "type": "page-hero",
+      "data": {
+        "eyebrow": "Vulgarisation médicale",
+        "title": "Actualités",
+        "subtitle": "Quelques repères simples pour mieux comprendre votre santé vasculaire au quotidien."
+      }
+    },
+    {
+      "id": "actualit0001articl",
+      "type": "articles-list",
+      "data": {
+        "read": "Lire l'article"
+      }
+    }
+  ]
+}

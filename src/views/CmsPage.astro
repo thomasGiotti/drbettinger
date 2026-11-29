@@ -1,0 +1,32 @@
+---
+import BlocksRenderer from "@giotti/cms/BlocksRenderer.astro";
+import { pageContent } from "@giotti/cms/i18n";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+/**
+ * Une page du CMS : le titre et la description Google viennent de son fichier
+ * (src/content/pages/<id>.json), sauf pour les pages par élément (examen, article) qui les
+ * reçoivent de la page Astro.
+ */
+interface Props {
+  /** Id de la page dans la config du CMS (astro.config.mjs). */
+  page: string;
+  title?: string;
+  /** Titre complet, sans le suffixe « | Dr Bettinger, angiologue Langres » (accueil). */
+  fullTitle?: boolean;
+  description?: string;
+  schema?: boolean;
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+}
+
+const { page, fullTitle, ...rest } = Astro.props;
+const meta = (pageContent(page) as { meta?: { title?: string; description?: string } }).meta ?? {};
+const title = rest.title ?? meta.title ?? "";
+const description = rest.description ?? meta.description ?? "";
+---
+
+<BaseLayout {...rest} title={title} fullTitle={fullTitle ? title : undefined} description={description} page={page}>
+  <BlocksRenderer page={page} />
+</BaseLayout>

@@ -1,100 +1,13 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
-import SectionTitle from "../../components/SectionTitle.astro";
-import ExamIllustration from "../../components/exam-art/ExamIllustration.astro";
-import CtaButton from "../../components/CtaButton.astro";
-import Icon from "../../components/Icon.astro";
-import { pathologies } from "../../data/pathologies.js";
-import { site } from "../../data/site.js";
+import type { GetStaticPaths } from "astro";
+import CmsPage from "../../views/CmsPage.astro";
+import { examens } from "../../data/site";
 
-export function getStaticPaths() {
-  return pathologies.map((p) => ({
-    params: { slug: p.slug },
-    props: { pathology: p },
-  }));
-}
+// Contenu modifiable depuis /admin : l'examen dans src/content/data/examens.json, les intitulés
+// communs à toutes les fiches dans src/content/pages/examen.json.
+export const getStaticPaths = (() => examens.map((exam) => ({ params: { slug: exam.slug }, props: { exam } }))) satisfies GetStaticPaths;
 
-const { pathology } = Astro.props;
-
-const title = pathology.seoTitle ?? pathology.cardTitle;
-const description = pathology.cardDesc;
-
+const { exam } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
-  <PageHero eyebrow="Examen / acte" title={pathology.cardTitle} showCta />
-
-  <section class="bg-cream py-20">
-    <div class="mx-auto max-w-5xl px-6 lg:px-10">
-      <!-- Illustration propre à l'examen : voir components/exam-art/illustrations.js -->
-      <ExamIllustration
-        slug={pathology.slug}
-        class="mb-16 aspect-[21/9] w-full"
-      />
-
-      <p class="text-lg leading-relaxed text-ink">{pathology.intro}</p>
-
-      <div class="mt-4 divider-dot my-14"></div>
-
-      <SectionTitle title={pathology.question} class="mb-8" />
-      <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
-        {pathology.whatIsIt}
-      </p>
-
-      <div class="mt-14 divider-dot"></div>
-
-      <div class="mt-14">
-        <SectionTitle title="Déroulement de la consultation" class="mb-8" />
-        <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
-          {pathology.course}
-        </p>
-      </div>
-
-      {
-        pathology.tips && (
-          <>
-            <div class="mt-14 divider-dot" />
-            <div class="mt-14">
-              <SectionTitle title="Conseils avant / après" class="mb-8" />
-              <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
-                {pathology.tips}
-              </p>
-            </div>
-          </>
-        )
-      }
-
-      {
-        pathology.sideEffects && (
-          <>
-            <div class="mt-14 divider-dot" />
-            <div class="mt-14">
-              <SectionTitle title="Suites possibles" class="mb-8" />
-              <p class="max-w-3xl text-[1.05rem] leading-relaxed text-ink-soft">
-                {pathology.sideEffects}
-              </p>
-            </div>
-          </>
-        )
-      }
-
-      <div
-        class="mt-16 flex flex-col items-center gap-6 border-t border-ink-soft/10 pt-14 text-center"
-      >
-        <p class="max-w-md text-ink-soft">
-          Ce contenu est fourni à titre d'information générale. Pour un avis
-          individualisé adapté à votre situation, prenez rendez-vous au cabinet.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <CtaButton href={site.bookingUrl} variant="navy"
-            >Prendre rendez-vous</CtaButton
-          >
-          <CtaButton href="/tarifs/" variant="outline-navy"
-            >Découvrir les tarifs</CtaButton
-          >
-        </div>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<CmsPage page="examen" title={exam.seoTitle || exam.cardTitle} description={exam.cardDesc} />

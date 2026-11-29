@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "Parcours et diplômes",
+    "description": "Parcours, diplômes et philosophie de soin de Dr Stéphane Bettinger, médecin angiologue à Langres."
+  },
+  "blocks": [
+    {
+      "id": "medecin0000pageh",
+      "type": "page-hero",
+      "data": {
+        "eyebrow": "Médecin spécialiste en médecine vasculaire",
+        "title": "Votre médecin",
+        "subtitle": ""
+      }
+    },
+    {
+      "id": "medecin0001doctor",
+      "type": "doctor-profile",
+      "data": {
+        "title": "Dr Stéphane Bettinger",
+        "paragraphs": [
+          {
+            "text": [
+              {
+                "text": "Dr Stéphane Bettinger exerce la médecine vasculaire ("
+              },
+              {
+                "text": "angiologie",
+                "bold": true
+              },
+              {
+                "text": ") avec une approche à la fois rigoureuse et pédagogue. Chaque patient bénéficie d'un temps d'écoute et d'explications claires sur son diagnostic, dans un cabinet équipé pour réaliser l'ensemble des examens de première intention."
+              }
+            ]
+          },
+          {
+            "text": [
+              {
+                "text": "La prise en charge des pathologies veineuses, artérielles et lymphatiques repose avant tout sur un diagnostic précis. C'est pourquoi l'"
+              },
+              {
+                "text": "écho-doppler",
+                "bold": true
+              },
+              {
+                "text": " (un examen d'imagerie par ultrasons, indolore et sans injection) occupe une place centrale dans la pratique quotidienne du cabinet."
+              }
+            ]
+          },
+          {
+            "text": [
+              {
+                "text": "Dr Stéphane Bettinger attache une attention particulière à démystifier les pathologies vasculaires, souvent fréquentes et bien maîtrisées, afin d'accompagner chaque patient sereinement vers la solution la plus adaptée à sa situation."
+              }
+            ]
+          }
+        ],
+        "diplomasLabel": "Formation & diplômes",
+        "actsLabel": "Actes pratiqués au cabinet",
+        "cta": "Prendre rendez-vous"
+      }
+    }
+  ]
+}

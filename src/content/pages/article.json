@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "Article",
+    "description": "Titre et description de chaque article : repris de l'article (Actualités)."
+  },
+  "blocks": [
+    {
+      "id": "article0000articl",
+      "type": "article-hero",
+      "data": {
+        "byline": "Par"
+      }
+    },
+    {
+      "id": "article0001articl",
+      "type": "article-body",
+      "data": {
+        "disclaimer": "Cet article est fourni à titre d'information générale et ne remplace pas un avis médical individualisé.",
+        "cta": "Prendre rendez-vous"
+      }
+    }
+  ]
+}

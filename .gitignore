@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Vercel (sortie de build de l adaptateur)
+.vercel/

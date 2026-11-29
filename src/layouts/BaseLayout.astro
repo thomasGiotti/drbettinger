@@ -5,10 +5,10 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "../styles/global.css";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import CallBar from "../components/CallBar.astro";
-import { site } from "../data/site.js";
+import Region from "@giotti/cms/Region.astro";
+import { SiteHeader } from "../cms/frame/SiteHeader";
+import { SiteFooter } from "../cms/frame/SiteFooter";
+import { cabinet, doctor, hoursConfirmed, jsonLd, telHref } from "../data/site";
 
 interface Props {
   /** Titre court de la page : le suffixe « | Dr Bettinger, angiologue Langres » est ajouté automatiquement (viser 60 caractères au total). */
@@ -25,6 +25,8 @@ interface Props {
   /** Type Open Graph : "article" pour les actualités (avec leur date de publication). */
   ogType?: "website" | "article";
   publishedTime?: string;
+  /** Id de la page dans la config du CMS (astro.config.mjs), quand elle se modifie depuis /admin. */
+  page?: string;
 }
 const {
   title,
@@ -35,23 +37,19 @@ const {
   noindex = false,
   ogType = "website",
   publishedTime,
+  page,
 } = Astro.props;
-const pageTitle = fullTitle ?? `${title} | Dr ${site.doctorLastName}, angiologue ${site.city}`;
+const pageTitle = fullTitle ?? `${title} | Dr ${doctor.lastName}, angiologue ${cabinet.city}`;
 const shareDescription = socialDescription ?? description;
 
 const siteOrigin = Astro.site ?? new URL("https://example.fr");
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const ogImageUrl = new URL("/og-image.png", siteOrigin).toString();
-const ogImageAlt = `${site.doctorName}, angiologue à ${site.city}`;
-const siteName = `${site.doctorName} — Angiologue à ${site.city}`;
+const ogImageAlt = `${doctor.name}, angiologue à ${cabinet.city}`;
+const siteName = `${doctor.name} — Angiologue à ${cabinet.city}`;
 
-// Découpe "52200 Langres" en code postal / ville pour l'adresse structurée.
-const addressMatch = site.addressLine2.match(/^(\d{5})\s+(.*)$/);
-const postalCode = addressMatch ? addressMatch[1] : "";
-const addressLocality = addressMatch ? addressMatch[2] : site.city;
-
-// Convertit les horaires de site.js en OpeningHoursSpecification.
-// Tant que les horaires ne sont pas confirmés (site.hoursConfirmed), on ne
+// Convertit les horaires du cabinet (src/content/data/cabinet.json) en OpeningHoursSpecification.
+// Tant que les horaires ne sont pas confirmés (hoursConfirmed, src/cms/site.ts), on ne
 // les publie pas, plutôt que de diffuser une donnée structurée inexacte.
 const dayNameToSchema: Record<string, string> = {
   lundi: "Monday",
@@ -78,11 +76,11 @@ function parseDayRange(day: string): string[] {
   return dayNameToSchema[single] ? [dayNameToSchema[single]] : [];
 }
 
-const openingHoursSpecification = (site.hoursConfirmed ? site.hours : [])
+const openingHoursSpecification = (hoursConfirmed ? cabinet.hours : [])
   .filter((h) => !/ferm[ée]/i.test(h.hours))
   .map((h) => {
     const match = h.hours.match(/(\d{1,2})h(\d{2})\s*[–-]\s*(\d{1,2})h(\d{2})/);
-    const dayOfWeek = parseDayRange(h.day);
+    const dayOfWeek = parseDayRange(h.days);
     if (!match || dayOfWeek.length === 0) return null;
     const [, oh, om, ch, cm] = match;
     return {
@@ -97,25 +95,25 @@ const openingHoursSpecification = (site.hoursConfirmed ? site.hours : [])
 const physicianSchema = {
   "@context": "https://schema.org",
   "@type": "Physician",
-  name: site.doctorName,
-  description: site.speciality,
+  name: doctor.name,
+  description: doctor.speciality,
   medicalSpecialty: "Cardiovascular",
   url: siteOrigin.toString(),
   image: ogImageUrl,
-  telephone: site.phoneHref,
+  telephone: telHref(cabinet.phone).replace(/^tel:/, ""),
   address: {
     "@type": "PostalAddress",
-    streetAddress: site.addressLine1,
-    postalCode,
-    addressLocality,
+    streetAddress: cabinet.street,
+    postalCode: cabinet.postalCode,
+    addressLocality: cabinet.city,
     addressCountry: "FR",
   },
-  ...(site.rpps
+  ...(doctor.rpps
     ? {
         identifier: {
           "@type": "PropertyValue",
           propertyID: "RPPS",
-          value: site.rpps,
+          value: doctor.rpps,
         },
       }
     : {}),
@@ -149,7 +147,7 @@ const physicianSchema = {
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
     {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify(physicianSchema)} />
+      <script type="application/ld+json" set:html={jsonLd(physicianSchema)} />
     )}
   </head>
   <body class="has-call-bar">
@@ -159,11 +157,18 @@ const physicianSchema = {
     >
       Aller au contenu
     </a>
-    <Header />
+    <Region component={SiteHeader} page={page} />
     <main id="main" tabindex="-1" class="focus:outline-none">
       <slot />
     </main>
-    <Footer />
-    <CallBar />
+    <Region component={SiteFooter} page={page} />
+    <script>
+      import { initHeader } from "../scripts/header";
+      import { initHighlights, initMaps } from "../scripts/site";
+      const header = document.querySelector<HTMLElement>("[data-header]");
+      if (header) initHeader(header);
+      initHighlights();
+      initMaps();
+    </script>
   </body>
 </html>

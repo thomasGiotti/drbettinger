@@ -1,0 +1,24 @@
+---
+// Document de l'aperçu dans l'éditeur du CMS : mêmes polices et styles que BaseLayout.astro, sans
+// en-tête ni pied de page (le CMS les rend lui-même, modifiables, avec src/cms/frame/Frame.tsx).
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/600.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "../styles/global.css";
+
+const { title } = Astro.props as { title?: string };
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ?? "Aperçu"}</title>
+  </head>
+  <body class="has-call-bar">
+    <slot />
+  </body>
+</html>

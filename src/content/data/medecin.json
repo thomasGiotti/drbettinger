@@ -1,0 +1,49 @@
+{
+  "portrait": {
+    "src": "src/assets/cms/portrait-en-attente.png",
+    "alt": "Dr Stéphane Bettinger"
+  },
+  "diplomas": [
+    {
+      "text": "Diplôme d'État de Docteur en médecine générale - Faculté de médecine Necker-Enfants Malades, Paris"
+    },
+    {
+      "text": "Capacité d'angiologie - Université Paris 12 (Créteil), 1998-2000"
+    },
+    {
+      "text": "Qualification en médecine vasculaire"
+    },
+    {
+      "text": "DIU Laser médical - Université Paris Descartes (Sorbonne)"
+    }
+  ],
+  "acts": [
+    {
+      "text": "Écho-doppler transcrânien"
+    },
+    {
+      "text": "Écho-doppler artériel des troncs supra-aortiques"
+    },
+    {
+      "text": "Écho-doppler artériel des membres supérieurs"
+    },
+    {
+      "text": "Écho-doppler aortique et des branches viscérales"
+    },
+    {
+      "text": "Écho-doppler artériel des membres inférieurs"
+    },
+    {
+      "text": "Écho-doppler veineux des membres inférieurs"
+    },
+    {
+      "text": "Écho-doppler pénien"
+    },
+    {
+      "text": "Dépistage et suivi des maladies anévrismales"
+    },
+    {
+      "text": "Dépistage et prise en charge des phlébites, y compris les formes héréditaires (thrombophilies)"
+    }
+  ]
+}

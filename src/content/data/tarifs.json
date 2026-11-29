@@ -1,0 +1,8 @@
+{
+  "fees": [
+    { "label": "Consultation de médecine vasculaire", "value": "Tarif conventionné secteur 1" },
+    { "label": "Écho-doppler veineux ou artériel des membres", "value": "Tarif conventionné secteur 1" },
+    { "label": "Écho-doppler des troncs supra-aortiques / transcrânien", "value": "Tarif conventionné secteur 1" },
+    { "label": "Écho-doppler aortique et dépistage d'anévrisme", "value": "Tarif conventionné secteur 1" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Page introuvable",
+    "description": "Cette page n'existe pas ou plus."
+  },
+  "blocks": [
+    {
+      "id": "4040000notfo",
+      "type": "not-found",
+      "data": {
+        "eyebrow": "Erreur 404",
+        "title": "Cette page n'existe pas",
+        "text": "La page que vous cherchez a peut-être été déplacée ou n'est plus disponible. Vous pouvez retourner à l'accueil ou nous contacter directement.",
+        "home": "Retour à l'accueil",
+        "contact": "Nous contacter"
+      }
+    }
+  ]
+}

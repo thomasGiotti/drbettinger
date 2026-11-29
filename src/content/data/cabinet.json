@@ -1,0 +1,25 @@
+{
+  "phone": "03 25 88 44 58",
+  "street": "11 Place Jeanne Mance",
+  "postalCode": "52200",
+  "city": "Langres",
+  "hours": [
+    {
+      "days": "Lundi – Vendredi",
+      "hours": "9h00 – 18h00"
+    },
+    {
+      "days": "Samedi",
+      "hours": "Sur rendez-vous"
+    },
+    {
+      "days": "Dimanche",
+      "hours": "Fermé"
+    }
+  ],
+  "access": {
+    "parking": "",
+    "pmr": "",
+    "transports": ""
+  }
+}
