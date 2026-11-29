@@ -1,0 +1,3 @@
+[submodule "packages/giotti-cms"]
+	path = packages/giotti-cms
+	url = https://github.com/thomasGiotti/giotti-cms.git
